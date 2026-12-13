@@ -1,47 +1,48 @@
 # Rare-Disease Evidence Pipeline
 
-I built this pipeline for the 2026 MVA Hackathon to connect rare-disease gene and variant prioritization with mechanism-led drug-repurposing research. It combines genomic evidence, phenotype similarity, network analysis, and externally trained Bayesian models using R, Python, Stan, and Snakemake.
+**Lucas Anderson ([LukefromWA](https://github.com/LukefromWA)) · Rare Disease, Real Kid: MVA Hackathon 2026**
 
-The workflow emphasizes interpretability: why a candidate ranks highly, which evidence is missing, and how rankings change under alternative assumptions. Case evidence, external model training, frozen inference, and downstream research hypotheses remain distinct, with provenance linking results to their inputs and methods. 
+An interpretable pipeline that connects rare-disease gene and variant prioritization with mechanism-led drug-repurposing research. It combines genomic evidence, phenotype similarity, network analysis, and externally trained Bayesian models, built with R, Python, Stan, and Snakemake.
 
-The connected readthrough extension adds transcript-context verification, genomic mapping, published RTDetective prediction lookups, and source-linked literature evidence while keeping computational predictions separate from demonstrated biological effects.
-
-
-## Track 2 — Drug Repurposing Presentation
-
-<p align="center">
-  <strong>Lucas Anderson | LukefromWA | Rare Disease, Real Kid: MVA Hackathon 2026</strong>
-</p>
+The design goal is to make every ranking explainable: why a candidate ranks highly, which evidence is missing, and how the ranking changes under alternative assumptions. Case evidence, external model training, frozen inference, and downstream research hypotheses stay distinct, with provenance linking each result to its inputs and methods. A readthrough extension adds transcript-context verification, genomic mapping, published RTDetective prediction lookups, and source-linked literature evidence, keeping computational predictions separate from demonstrated biological effects.
 
 <p align="center">
   <a href="https://youtu.be/o5of9Upa75k">
-    <img
-      src="https://img.youtube.com/vi/o5of9Upa75k/hqdefault.jpg"
-      alt="Watch the Track 2 presentation"
-      width="480"
-    />
+    <img src="https://img.youtube.com/vi/o5of9Upa75k/hqdefault.jpg" alt="Watch the Track 2 presentation" width="480" />
   </a>
-</p>
-
-<p align="center">
-  <a href="https://youtu.be/o5of9Upa75k">▶ Watch on YouTube</a>
   <br />
-  <em>Click the image above to watch the three-minute Track 2 presentation.</em>
+  <a href="https://youtu.be/o5of9Upa75k">▶ Watch the three-minute Track 2 presentation</a>
 </p>
 
+> **Intended use.** Computational research and human review only. Candidate ranks, allele-fraction models, and drug-repurposing hypotheses do not by themselves establish diagnosis, pathogenicity, mosaicism, causality, safety, or treatment efficacy.
 
-## Start here ##
+## Contents
 
-The project has two connected parts. Track 1 prepares and ranks candidate hypotheses. Track 2 examines their mechanisms and the evidence for possible drug-repurposing hypotheses. I retain the genomic, phenotype, network, and model-based evidence rather than treating their scores as interchangeable.
+- [Start here](#start-here)
+- [Execution status](#execution-status)
+- [Repository map and branches](#repository-map-and-branches)
+- [Workflow overview](#workflow-overview)
+- [A — Case evidence preparation and ranking](#a--case-evidence-preparation-and-ranking)
+- [A11 — Ranking sensitivity](#a11--ranking-sensitivity-under-declared-assumptions)
+- [B — External-cohort preparation and model development](#b--external-cohort-preparation-and-model-development)
+- [C — Frozen inference](#c--frozen-inference-and-candidate-comparison)
+- [D — Mechanism-aware Track 2 exploration](#d--mechanism-aware-track-2-exploration)
+- [E — Reference resources](#e--case-independent-reference-resources)
+- [F — Reporting and provenance](#f--reporting-provenance-and-release-boundaries)
+- [Hackathon, acknowledgement and license](#hackathon-participation)
 
-The current implementation is on the [workflow branch](https://github.com/LukefromWA/rare-disease-evidence-pipeline/tree/workflow). I use this page on `main` for the project overview and methods. The links below lead to the source, execution guides, and checks completed so far.
+## Start here
 
-To run the pipeline, see the [step-by-step run instructions](https://github.com/LukefromWA/rare-disease-evidence-pipeline/blob/workflow/workflow/README.md#how-to-run) and the [CLI guide](https://github.com/LukefromWA/rare-disease-evidence-pipeline/blob/workflow/docs/CLI.md). These cover the configured runtime and required inputs, Track 1, historical candidate handoff preparation, Track 2, independent candidate-gene exploration, continuation, output locations, and CLI tests.
+The project has two connected parts. **Track 1** prepares and ranks candidate hypotheses. **Track 2** examines their mechanisms and the evidence for possible drug-repurposing hypotheses. Genomic, phenotype, network, and model-based evidence are retained separately; their scores are never treated as interchangeable.
+
+This page on `main` is the project overview and methods description. The current implementation lives on the [`workflow` branch](https://github.com/LukefromWA/rare-disease-evidence-pipeline/tree/workflow).
+
+**To run the pipeline**, follow the [step-by-step instructions](https://github.com/LukefromWA/rare-disease-evidence-pipeline/blob/workflow/workflow/README.md#how-to-run) and the [CLI guide](https://github.com/LukefromWA/rare-disease-evidence-pipeline/blob/workflow/docs/CLI.md). Together they cover the runtime, required inputs, Track 1, historical candidate handoff, Track 2, independent candidate-gene exploration, continuation, output locations, and CLI tests.
 
 | Looking for | Start with |
 |---|---|
 | Setup and step-by-step execution | [How to run](https://github.com/LukefromWA/rare-disease-evidence-pipeline/blob/workflow/workflow/README.md#how-to-run) |
-| CLI inputs, configuration, paths, and historical handoff preparation | [CLI guide](https://github.com/LukefromWA/rare-disease-evidence-pipeline/blob/workflow/docs/CLI.md) |
+| CLI inputs, configuration, paths, historical handoff | [CLI guide](https://github.com/LukefromWA/rare-disease-evidence-pipeline/blob/workflow/docs/CLI.md) |
 | Analysis stages and entrypoints | [Workflow guide](https://github.com/LukefromWA/rare-disease-evidence-pipeline/blob/workflow/workflow/README.md) |
 | Master workflow | [workflow/Snakefile](https://github.com/LukefromWA/rare-disease-evidence-pipeline/blob/workflow/workflow/Snakefile) |
 | Stage dependencies and commands | [Rule modules](https://github.com/LukefromWA/rare-disease-evidence-pipeline/tree/workflow/workflow/rules) |
@@ -49,40 +50,20 @@ To run the pipeline, see the [step-by-step run instructions](https://github.com/
 | External training and retained-fit records | [external-training branch](https://github.com/LukefromWA/rare-disease-evidence-pipeline/tree/external-training) |
 | Standalone ranking-sensitivity analysis | [A11 execution guide](https://github.com/LukefromWA/rare-disease-evidence-pipeline/blob/workflow/docs/A11_REPRODUCIBILITY.md) |
 | Software versions and citations | [Software record](docs/SOFTWARE.md) |
+| How AI tools were used | [AI assistance disclosure](docs/AI_ASSISTANCE.md) |
+
 ## Execution status
 
-The configured Linux/WSL `full_extended` workflow completed a forced
-recomputation of all 62 scheduled jobs on 24 October 2026 in 27 minutes
-and 38 seconds, including the final completion and integrity audit.
+The configured Linux/WSL `full_extended` workflow completed a forced recomputation of all 62 scheduled jobs on 24 October 2026 in **27 minutes 38 seconds**, including the final completion and integrity audit. It covered core candidate analysis, frozen-model scoring, readthrough routing, transcript-context verification, genomic mapping, external-prediction lookups, and source-linked claim ledgers.
 
-The run covered core candidate analysis, frozen-model scoring, readthrough
-routing, transcript-context verification, genomic mapping, external-prediction
-lookups, and source-linked claim ledgers.
+The run used existing VEP annotations, prepared reference resources, retained external-model artifacts, and authorized inputs. The duration excludes installation, initial annotation, external-model training, resource acquisition, and manual literature curation. It is an observed runtime for the configured environment, not a clean-install benchmark.
 
-The run used existing VEP annotations, prepared reference resources, retained
-external-model artifacts, and authorized inputs. The recorded duration excludes
-installation, initial annotation, external-model training, resource acquisition,
-and manual literature curation. It is an observed runtime for the configured
-environment, not a clean-install benchmark.
+**What each target covers.** The master workflow applies frozen external-model artifacts without rerunning B training. Its default `all` target requests resource readiness, A10 ranked candidates, the selected C4 handoff, and the D7 report table. `full_extended` additionally connects the readthrough, external-prediction, and claim-ledger stages to the final completion audit. The CLI Track 1 target includes A11 in fresh-Stan mode. Standalone A11, optional Track 2 analyses, and PDF reporting have separate execution paths; completing the core or extended target does not imply PDF reporting was run.
 
-### Core and extended execution
+<details>
+<summary>Earlier CLI validation: historical-handoff route</summary>
 
-The master workflow applies frozen external-model artifacts without rerunning
-B training. Its default `all` target requests resource readiness, A10 ranked
-candidates, the selected C4 handoff, and the D7 report table. The `full_extended`
-target additionally connects the readthrough, external-prediction, and
-claim-ledger stages to the final completion audit.
-
-The CLI Track 1 target includes A11 in fresh-Stan mode. Standalone A11,
-optional Track 2 analyses, and PDF reporting have separate execution paths;
-completion of the core or extended target does not imply that PDF reporting
-was run.
-
-### Earlier CLI validation: historical-handoff route
-
-An earlier CLI validation completed Track 1, an explicitly prepared same-case
-historical candidate handoff, and Track 2. The counts below describe that
-earlier route, not a breakdown of the later 62-job extended run.
+An earlier CLI validation completed Track 1, an explicitly prepared same-case historical candidate handoff, and Track 2. These counts describe that route, not a breakdown of the later 62-job run.
 
 | Stage | Completed steps | Observed elapsed time |
 |---|---:|---:|
@@ -90,26 +71,20 @@ earlier route, not a breakdown of the later 62-job extended run.
 | Historical candidate handoff | 2/2 | About 5 seconds |
 | Track 2 | 17/17 | 56 seconds |
 
-These are observed single-core execution times, excluding installation,
-resource preparation, raw VCF annotation, and manual handoff preparation.
-The route was repaired and resumed during validation, so these timings are
-historical execution records rather than an uninterrupted runtime benchmark.
+These are single-core times excluding installation, resource preparation, raw VCF annotation, and manual handoff preparation. The route was repaired and resumed during validation, so they are historical records, not an uninterrupted runtime benchmark.
 
-### Execution records and setup
+Before these runs, the source-import checkpoint produced a successful 39-job Snakemake dry-run plan through A10, C4, and D7. That verified the execution plan without running analysis jobs.
+</details>
 
-Before these analysis runs, the source-import checkpoint produced a successful
-39-job Snakemake dry-run plan through A10, C4, and D7. That checkpoint verified
-the execution plan without running analysis jobs; the subsequent configured
-runs established execution completion.
+Execution requires the documented runtime, reference resources, retained model artifacts, and authorized case inputs. See the workflow and CLI guides for supported routes and method-specific availability.
 
-See the workflow and CLI guides for runtime setup, required inputs, supported
-analysis routes, and method-specific availability. Detailed checkpoint records
-document execution conditions, environment-restoration status, and integration
-test coverage separately from the completed analysis runs.
+## Repository map and branches
 
-### Repository map
+- `main`: portfolio overview, model documentation, software record, and development-policy documentation.
+- [`workflow`](https://github.com/LukefromWA/rare-disease-evidence-pipeline/tree/workflow): integrated source and execution records.
+- [`external-training`](https://github.com/LukefromWA/rare-disease-evidence-pipeline/tree/external-training): imported Stan definitions, retained-fit diagnostics, [model documentation](https://github.com/LukefromWA/rare-disease-evidence-pipeline/tree/external-training/models) for the four fitted specifications, [Stan definitions](https://github.com/LukefromWA/rare-disease-evidence-pipeline/tree/external-training/workflow/stan) (the executable reference for the equations below), and [environment records](https://github.com/LukefromWA/rare-disease-evidence-pipeline/tree/external-training/environment).
 
-This tree shows selected paths on the `workflow` branch. It is not the file tree of `main`. Reference bundles, populated private configurations, and case results are kept outside this overview.
+Selected paths on the `workflow` branch (not the file tree of `main`). Reference bundles, populated private configurations, and case results are kept outside this overview.
 
 ```text
 rare-disease-evidence-pipeline/          # workflow branch
@@ -121,14 +96,14 @@ rare-disease-evidence-pipeline/          # workflow branch
 │   └── layer_a.parameters.yaml         # Reviewed Layer A parameter record
 ├── environment/
 │   ├── a11-snakemake-test.requirements.txt
-│   └── no-training.renv.lock            # Recorded lean R environment
+│   └── no-training.renv.lock           # Recorded lean R environment
 ├── tests/
 │   ├── test_cli_interactive.py         # Interactive configuration and path tests
 │   └── test_cli_resource_manifest.py   # Resource-manifest regression tests
 ├── workflow/
 │   ├── README.md                       # Workflow guide and step-by-step execution
 │   ├── Snakefile                       # No-training master entrypoint
-│   ├── track2_genes.Snakefile           # Independent unweighted gene exploration
+│   ├── track2_genes.Snakefile          # Independent unweighted gene exploration
 │   ├── rules/                          # Stage dependencies and commands
 │   ├── scripts/                        # Executable analysis stages
 │   ├── lib/                            # Shared calculations and validation
@@ -141,65 +116,19 @@ rare-disease-evidence-pipeline/          # workflow branch
     └── ...                             # Methods, validation, and checkpoints
 ```
 
-### Analysis components
+## Workflow overview
+
+I use **A** to prepare and rank case evidence, **B** to develop models from external public data, and **C** to apply the frozen B artifacts without refitting. The external models are not trained on the hackathon child's genome. Track 2 receives the union of the retained A and C candidates while preserving their separate evidence views. **D** handles mechanism-aware research, **E** prepares reference resources, and **F** assembles reports and provenance.
 
 | Component | Scientific role | Main handoff |
 |---|---|---|
-| A | Prepare case evidence, apply QC, compare phenotype/network views, and rank candidates | Candidate evidence, coverage, rankings, and audit records |
-| A11 | Examine ranking sensitivity under specified perturbations | Sensitivity summaries, kept distinct from causal probabilities |
-| B | Develop models from external public cases | Frozen models, preprocessing state, and evaluation records |
+| A | Prepare case evidence, apply QC, compare phenotype/network views, rank candidates | Candidate evidence, coverage, rankings, audit records |
+| A11 | Examine ranking sensitivity under specified perturbations | Sensitivity summaries, distinct from causal probabilities |
+| B | Develop models from external public cases | Frozen models, preprocessing state, evaluation records |
 | C | Apply the frozen feature/model contract without case-specific refitting | Model-based candidate results |
-| D | Examine mechanism scenarios, targets, compound evidence, gates, and sensitivity | Qualified research hypotheses |
-| E | Prepare and validate reference resources | Versioned resource bundles and readiness records |
-| F | Assemble saved outputs and provenance | Reviewable tables, figures, and reports |
-
-### Execution and data flow
-
-I developed the external models separately from the case analysis, then apply the frozen models without refitting them on the case. The diagram shows those relationships; separate reporting and optional analyses are not all included in the master `all` target.
-
-```mermaid
-flowchart LR
-    PUBLIC["External public cases"] --> BTRAIN["B: training and evaluation"]
-    BTRAIN --> FROZEN["Frozen models and preprocessing"]
-    CASE["Authorized case inputs"] --> AEVID["A: evidence and ranking"]
-    AEVID --> CINFER["C: frozen inference"]
-    FROZEN --> CINFER
-    AEVID --> UNION["Retained A union C registry"]
-    CINFER --> UNION
-    UNION --> DRESEARCH["D: mechanism and compound research"]
-    ERES["E: versioned resources"] --> DRESEARCH
-    DRESEARCH --> DGATE["Direction, safety and feasibility review"]
-    DGATE --> DREPORT["Sensitivity and D7 report table"]
-    DREPORT --> FREPORT["F: separate reporting targets"]
-```
-
-D1 currently carries the configured mechanism priors forward without an evidence-based probability update. D4 combines direction compatibility, pathway overlap, and propagation evidence where available. The other research outputs are not eight active channels in the aggregate score. I distinguish the methods present in the code, the methods enabled for a run, and the checks that have actually completed.
-
-## Repository status and navigation
-
-The sections below explain the scientific methods and assumptions. The execution status above records the configured route I completed; the methods description also includes optional analyses with their own dependencies and validation requirements.
-
-- `main` contains the portfolio overview, model documentation, software record, and development-policy documentation.
-- The [workflow branch](https://github.com/LukefromWA/rare-disease-evidence-pipeline/tree/workflow) contains the integrated source and execution records.
-- The [external-training branch](https://github.com/LukefromWA/rare-disease-evidence-pipeline/tree/external-training) contains the imported Stan definitions, retained-fit diagnostics, and model documentation.
-- [Model documentation](https://github.com/LukefromWA/rare-disease-evidence-pipeline/tree/external-training/models) explains the four fitted specifications.
-- [Stan definitions](https://github.com/LukefromWA/rare-disease-evidence-pipeline/tree/external-training/workflow/stan) are the executable reference for the model equations below.
-- [Environment records](https://github.com/LukefromWA/rare-disease-evidence-pipeline/tree/external-training/environment) describe the imported training environment.
-- [AI assistance disclosure](docs/AI_ASSISTANCE.md) explains how I used AI tools in the project.
-
-The integrated implementation is maintained on the `workflow` branch. The
-configured Linux/WSL workflow has completed a forced end-to-end execution
-through the core and extended stages, including the final completion and
-integrity audit.
-
-Execution requires the documented runtime, reference resources, retained model
-artifacts, and authorized case inputs. See the workflow and CLI guides for
-setup, supported analysis routes, and method-specific availability.
-
-
-## Workflow overview
-
-I use A to prepare and rank case evidence, B to develop models from external public data, and C to apply the frozen B artifacts without refitting. The external models are not trained on the hackathon child's genome. Track 2 receives the union of the retained A and C candidates while preserving their separate evidence views. D handles mechanism-aware research, E prepares reference resources, and F assembles reports and provenance.
+| D | Examine mechanism scenarios, targets, compound evidence, gates, sensitivity | Qualified research hypotheses |
+| E | Prepare and validate reference resources | Versioned resource bundles, readiness records |
+| F | Assemble saved outputs and provenance | Reviewable tables, figures, reports |
 
 ```mermaid
 flowchart TD
@@ -214,8 +143,12 @@ flowchart TD
     U --> D[D: Track 2 mechanism-aware research]
     DEP --> D
     E[E: versioned reference resources] --> D
-    D --> F[F: reporting and provenance]
+    D --> G[Direction, safety and feasibility review]
+    G --> R[Sensitivity and D7 report table]
+    R --> F[F: reporting and provenance]
 ```
+
+The diagram summarizes the analysis rather than every resource dependency. Separate reporting and optional analyses are not all part of the master `all` target.
 
 The union combines candidate registries, not their scores:
 
@@ -223,7 +156,9 @@ The union combines candidate registries, not their scores:
 \mathcal H_{\mathrm{Track\ 2}}=\mathcal H_A\cup\mathcal H_C.
 ```
 
-I align candidate identifiers and retain source membership, genomic evidence, coverage, and the separate A/C scores. A-only candidates should not disappear because C lacks a prediction, and different score types should not be treated as equivalent. The diagram summarizes the analysis rather than showing every resource dependency.
+Candidate identifiers are aligned, and source membership, genomic evidence, coverage, and the separate A/C scores are retained. A-only candidates do not disappear because C lacks a prediction, and different score types are not treated as equivalent.
+
+D1 currently carries the configured mechanism priors forward without an evidence-based probability update. D4 combines direction compatibility, pathway overlap, and propagation evidence where available; the other research outputs are not eight active channels in the aggregate score. Throughout, I distinguish the methods present in the code, the methods enabled for a run, and the checks that have actually completed.
 
 ## A — Case evidence preparation and ranking
 
@@ -242,7 +177,7 @@ n_i=AD_{\mathrm{ref},i}+AD_{\mathrm{alt},i},\qquad
 
 Total depth and informative allelic depth need not be identical. Missing annotation or population-frequency information must remain distinguishable from an observed negative result.
 
-Output: a keyed candidate evidence table, transcript provenance, QC flags and an exclusion audit.
+**Output:** keyed candidate evidence table, transcript provenance, QC flags, exclusion audit.
 
 ### A4: phenotype similarity
 
@@ -253,7 +188,7 @@ IC(t)=-\log\frac{n_t}{N},\qquad
 s_{\mathrm{Lin}}(a,b)=\frac{2IC(\mathrm{MICA}(a,b))}{IC(a)+IC(b)}.
 ```
 
-Here, n_t counts annotated entities associated with a term or its descendants in the declared universe. MICA is the most informative common ancestor. Edge cases such as a zero denominator need an explicit implementation convention.
+Here, $n_t$ counts annotated entities associated with a term or its descendants in the declared universe, and MICA is the most informative common ancestor. Edge cases such as a zero denominator need an explicit implementation convention.
 
 Aggregate term similarities with symmetric best-match average:
 
@@ -264,21 +199,21 @@ Aggregate term similarities with symmetric best-match average:
 \right].
 ```
 
-P is the observed case-term set and G is the gene annotation set. Resnik, depth-based Wu–Palmer and ancestor-set Jaccard are complementary views, not independent confirmations. Missing gene annotations are unscorable coverage, not evidence against the gene.
+$P$ is the observed case-term set and $G$ the gene annotation set. Resnik, depth-based Wu–Palmer and ancestor-set Jaccard are complementary views, not independent confirmations. Missing gene annotations are unscorable coverage, not evidence against the gene.
 
-Output: gene-level similarity views, ranks, annotation coverage and resource provenance.
+**Output:** gene-level similarity views, ranks, annotation coverage, resource provenance.
 
 ### A5: network propagation
 
 Use phenotype-derived seeds and, in a separately labeled informed view, a declared prior gene panel. Keep the agnostic view free of that panel. A current top-ranked candidate must not become an undeclared prior seed.
 
-For a column-normalized transition matrix P, seed distribution s, restart probability r and dangling-column indicator d, the build-guide update is:
+For a column-normalized transition matrix $P$, seed distribution $s$, restart probability $r$ and dangling-column indicator $d$, the build-guide update is:
 
 ```math
 p_{t+1}=r s+(1-r)\left(Pp_t+s\,d^{\mathsf T}p_t\right).
 ```
 
-The dangling mass returns to the seed distribution. This equation uses r as restart probability, not damping probability. Record the graph, seed policy and implementation used by each run; corrections must not silently replace historical outputs.
+Dangling mass returns to the seed distribution. Here $r$ is a restart probability, not a damping probability. Record the graph, seed policy and implementation for each run; corrections must not silently replace historical outputs.
 
 A multiplex view connects network layers while keeping their identities available for comparison. For two layers, one possible declared transition structure is:
 
@@ -291,13 +226,13 @@ T=\begin{pmatrix}
 
 Normalization, common node ordering and dangling handling must be checked. If no valid seeds remain, return an unavailable channel rather than a fabricated zero score.
 
-Output: informed/agnostic network scores, graph coverage and propagation settings.
+**Output:** informed/agnostic network scores, graph coverage, propagation settings.
 
 ### A6–A7: multiview comparison and coverage-aware integration
 
 Align genomic, phenotype and network evidence by candidate identity. Agreement statistics describe relationships between views; an integrated rank is not an independent input view.
 
-For channel score s_ik, declared weight w_k and availability M_ik, the available-channel mean is:
+For channel score $s_{ik}$, declared weight $w_k$ and availability $M_{ik}$, the available-channel mean is:
 
 ```math
 \overline S_i=\frac{\sum_k w_k M_{ik}s_{ik}}{\sum_k w_k M_{ik}},
@@ -312,7 +247,7 @@ A declared prior-weighted normalization may then be written:
 Q_i=\frac{\alpha_i L_i}{\sum_j\alpha_j L_j}.
 ```
 
-The meaning of L_i must be stated: a transformed evidence score is not automatically a calibrated likelihood. Report informed and agnostic versions separately. Normalization alone does not make Q_i a clinical posterior probability.
+The meaning of $L_i$ must be stated: a transformed evidence score is not automatically a calibrated likelihood. Report informed and agnostic versions separately. Normalization alone does not make $Q_i$ a clinical posterior probability.
 
 ### Dependence and channel attribution
 
@@ -325,7 +260,7 @@ z_i=\Phi^{-1}\left(\frac{\mathrm{rank}(s_i)}{n+1}\right),
 
 Declare tie handling and the complete-case sample size. A modest correlation does not prove independence or validate a chosen copula.
 
-Exact Shapley attribution describes each channel's contribution to a declared scoring function v over the available evidence channels K:
+Exact Shapley attribution describes each channel's contribution to a declared scoring function $v$ over the available evidence channels $K$:
 
 ```math
 \phi_k=\sum_{S\subseteq K\setminus\{k\}}
@@ -333,11 +268,11 @@ Exact Shapley attribution describes each channel's contribution to a declared sc
 \left[v(S\cup\{k\})-v(S)\right].
 ```
 
-Specify the empty-set and missing-data conventions and check that contributions sum to v(K) minus v(empty). Attribution explains the score function; it does not establish biological causality.
+Specify the empty-set and missing-data conventions, and check that contributions sum to $v(K)-v(\emptyset)$. Attribution explains the score function; it does not establish biological causality.
 
 ### A8: allele-fraction and mosaicism review
 
-With prior Beta(a_0,b_0) and informative counts:
+With prior Beta$(a_0,b_0)$ and informative counts:
 
 ```math
 f_i\mid\mathrm{counts}\sim
@@ -350,18 +285,18 @@ Report credible intervals and read-level/QC qualifications. A beta-binomial vers
 
 Join coverage, allele-fraction review, informed/agnostic rankings and robustness summaries into the retained candidate registry. A gene-level summary must preserve its variant links and aggregation rule; it must not erase distinct alleles or compound-heterozygous hypotheses.
 
-Output: ranked candidates with evidence coverage, assumptions, stability summaries and provenance. Case-derived tables remain inside the authorized analysis boundary unless specifically cleared for the intended export.
+**Output:** ranked candidates with evidence coverage, assumptions, stability summaries and provenance. Case-derived tables remain inside the authorized analysis boundary unless specifically cleared for export.
 
 ## A11 — Ranking sensitivity under declared assumptions
 
-A11 keeps sensitivity results separate from the original evidence scores. Perturb declared weights or assumptions, rerank, and record how often each candidate remains in the top m:
+A11 keeps sensitivity results separate from the original evidence scores. Perturb declared weights or assumptions, rerank, and record how often each candidate remains in the top $m$:
 
 ```math
 \widehat\pi_i^{(m)}=\frac1B\sum_{b=1}^{B}
 \mathbf 1\{\mathrm{rank}_b(i)\le m\}.
 ```
 
-For two top-m sets with overlap r from n candidates, the Kuncheva index is:
+For two top-$m$ sets with overlap $r$ from $n$ candidates, the Kuncheva index is:
 
 ```math
 KI=\frac{rn-m^2}{m(n-m)},\qquad 0<m<n.
@@ -369,11 +304,11 @@ KI=\frac{rn-m^2}{m(n-m)},\qquad 0<m<n.
 
 Leave-one-channel-out comparisons measure score and rank changes. Record the perturbation distribution, seed, candidate universe and tie rules. These frequencies describe robustness to the chosen perturbations, not the probability that a candidate is causal.
 
-The build guide also groups stability/influence calculations with the A9 robustness stage; A11 is retained here as the separate sensitivity view in the current repository overview.
+*The build guide also groups stability/influence calculations with the A9 robustness stage; A11 is kept here as the separate sensitivity view.*
 
 ## B — External-cohort preparation and model development
 
-I fitted the external models using public training data, not the hackathon child's genomic data. The retained fold artifacts come from that external-training analysis.
+The external models are fitted on public training data, never the hackathon child's genomic data. The retained fold artifacts come from that external-training analysis.
 
 ### B1–B7: eligibility, labels, group audits and deduplication
 
@@ -381,28 +316,28 @@ Screen and parse source records, distinguish observed from explicitly excluded p
 
 The deduplication contract must record the actual grouping fields, conflict policy, representative-selection rule and exclusion reasons. Publication or phenotype resemblance can require review; a packet identifier alone is not evidence that two records are independent.
 
-Output: external cases, canonical labels, duplicate-group identifiers and auditable inclusion/exclusion records. Duplicate counts and no-overlap conclusions need the corresponding audit records.
+**Output:** external cases, canonical labels, duplicate-group identifiers, auditable inclusion/exclusion records. Duplicate counts and no-overlap conclusions need the corresponding audit records.
 
 ### B8 → B10 → B9: candidates, splits, then features
 
-1. B8 constructs candidate sets with a declared negative/background policy and positive-label contract.
-2. B10 assigns whole duplicate groups/cases to splits or held-out folds and checks disjointness.
-3. B9 fits transformations on the appropriate training partition only, then applies them to held-out rows.
+1. **B8** constructs candidate sets with a declared negative/background policy and positive-label contract.
+2. **B10** assigns whole duplicate groups/cases to splits or held-out folds and checks disjointness.
+3. **B9** fits transformations on the appropriate training partition only, then applies them to held-out rows.
 
 For any held-out partition, require disjoint case and duplicate-group identities from its training partition. Record the actual protocol: a grouped OOF design is not the same as a fixed train/validation/test design.
 
-The guide's gene-frequency feature excludes the training case's own label contribution:
+The gene-frequency feature excludes the training case's own label contribution:
 
 ```math
 G_{gc}=\log\left(1+\sum_{c'\in\mathcal T,\,c'\ne c}
 \mathbf 1\{\mathrm{causal}(c')=g\}\right).
 ```
 
-Phenotype-overlap, network and interaction features must follow their recorded definitions. A gene-frequency feature is not a raw genomic-evidence channel. Stan accepts X as input; the feature meanings are supplied by the matching preprocessing schema, not inferred from model names.
+Phenotype-overlap, network and interaction features must follow their recorded definitions. A gene-frequency feature is not a raw genomic-evidence channel. Stan accepts $X$ as input; feature meanings come from the matching preprocessing schema, not from model names.
 
 ### B11–B13: four Stan specifications
 
-Each training case has one labeled candidate position within its supplied candidate set I_c. All four models use the same conditional categorical-logit likelihood:
+Each training case has one labeled candidate position within its supplied candidate set $I_c$. All four models use the same conditional categorical-logit likelihood:
 
 ```math
 p_{ci}(\theta)=\frac{\exp(\eta_i)}{\sum_{j\in I_c}\exp(\eta_j)},
@@ -411,6 +346,13 @@ p_{ci}(\theta)=\frac{\exp(\eta_i)}{\sum_{j\in I_c}\exp(\eta_j)},
 ```
 
 Stan's `y_pos` is the local position within a contiguous case segment. These probabilities depend on which candidates were supplied; they are not clinical pathogenicity probabilities.
+
+| Model | Coefficients | Copula contribution |
+|---|---|---|
+| M2a | Global | None |
+| M2b | Global | Global |
+| M3a | Partially pooled by group | None |
+| M3b | Partially pooled by group | Group-level correlation and utility |
 
 #### M2a: global feature coefficients
 
@@ -423,14 +365,14 @@ M2a has no added copula score. Its declared group and pseudo-observation inputs 
 
 #### M2b: global coefficients with a global copula contribution
 
-Let z_hi and z_ni be inverse-Normal transforms of the supplied HPO/network pseudo-observations. The implemented Gaussian-copula log density is:
+Let $z_{hi}$ and $z_{ni}$ be inverse-Normal transforms of the supplied HPO/network pseudo-observations. The implemented Gaussian-copula log density is:
 
 ```math
 \ell_i(\rho)=-\frac12\log(1-\rho^2)
 -\frac{\rho^2(z_{hi}^2+z_{ni}^2)-2\rho z_{hi}z_{ni}}{2(1-\rho^2)}.
 ```
 
-With availability mask m_i and gamma denoting `beta_cop`:
+With availability mask $m_i$ and $\gamma$ denoting `beta_cop`:
 
 ```math
 \rho=\tanh(r),\qquad
@@ -458,7 +400,7 @@ z_{\beta,gk}\sim\mathcal N(0,1),\quad
 \tau_{\beta,k}\sim\mathrm{HalfNormal}(s_{\tau\beta,k}).
 ```
 
-The grouping factor must be declared in the run metadata. M3a adds no copula contribution. For the unseen-group slot `G + 1`, generated quantities sample a population-derived coefficient vector; rows assigned to that slot share it within a posterior draw.
+The grouping factor must be declared in the run metadata. M3a adds no copula contribution. For the unseen-group slot $G+1$, generated quantities sample a population-derived coefficient vector; rows assigned to that slot share it within a posterior draw.
 
 #### M3b: partially pooled coefficients, dependence and copula utility
 
@@ -487,11 +429,11 @@ z_{\rho,g},z_{\gamma,g}\overset{\mathrm{ind}}\sim\mathcal N(0,1),\quad
 \tau_\gamma\sim\mathrm{HalfNormal}(s_{\tau\gamma}).
 ```
 
-Here, `mu_rho_raw` is the unconstrained location before the tanh transform; gamma and tau_gamma correspond to `beta_cop` and `tau_cop`. The Stan definitions supply the prior scales as data and include the half-Normal normalization constants. New-group coefficients, correlation and utility are sampled from the fitted populations rather than silently assigned to an existing group.
+`mu_rho_raw` is the unconstrained location before the tanh transform; $\gamma$ and $\tau_\gamma$ correspond to `beta_cop` and `tau_cop`. The Stan definitions supply the prior scales as data and include the half-Normal normalization constants. New-group coefficients, correlation and utility are sampled from the fitted populations rather than silently assigned to an existing group.
 
 ### Evaluation and optional calibration
 
-Keep held-out candidate recovery, ranking/log-score evaluation and posterior sampling diagnostics separate. Model selection and transformation fitting must not use the held-out evaluation labels. If conformal calibration is enabled, document its calibration set, nonconformity definition and threshold; do not claim coverage without checking the required calibration/selection assumptions and actual evaluation.
+Keep held-out candidate recovery, ranking/log-score evaluation and posterior sampling diagnostics separate. Model selection and transformation fitting must not use held-out evaluation labels. If conformal calibration is enabled, document its calibration set, nonconformity definition and threshold; do not claim coverage without checking the required calibration/selection assumptions and the actual evaluation.
 
 R-hat, effective sample size, divergences and treedepth answer different sampling questions. The retained-fit documentation reports divergence qualifications separately and leaves treedepth unverified. Passing retained-parameter thresholds is not evidence of predictive accuracy or complete sampler clearance.
 
@@ -525,15 +467,15 @@ Compare private-case baseline views with frozen external predictions without ref
 
 ### C4: retain the hypothesis registry
 
-Align views by stable candidate/hypothesis identifiers and retain the declared weighted set, not just rank one. Record the rule producing nonnegative hypothesis weights q_j that sum to one; do not invent combination weights in documentation.
+Align views by stable candidate/hypothesis identifiers and retain the declared weighted set, not just rank one. Record the rule producing nonnegative hypothesis weights $q_j$ that sum to one; do not invent combination weights in documentation.
 
-For Track 2, combine the retained A and C registries by their union, preserving source membership and evidence. Duplicate identities need explicit reconciliation, not repeated counting. Missing C predictions are not negative evidence against an A-only hypothesis. The q_j assignment across the union must be declared and checked before downstream scenario weighting.
+For Track 2, combine the retained A and C registries by their union, preserving source membership and evidence. Duplicate identities need explicit reconciliation, not repeated counting. Missing C predictions are not negative evidence against an A-only hypothesis. The $q_j$ assignment across the union must be declared and checked before downstream scenario weighting.
 
 ## D — Mechanism-aware Track 2 exploration
 
 ### D0–D2: uncertainty handoff, mechanisms and targets
 
-Expand each retained hypothesis into its applicable mechanism scenarios. Join mechanisms to the matching hypothesis, not an unrestricted cross-join. With declared mechanism prior p0(m|j):
+Expand each retained hypothesis into its applicable mechanism scenarios. Join mechanisms to the matching hypothesis, not an unrestricted cross-join. With declared mechanism prior $p_0(m\mid j)$:
 
 ```math
 w_{jm}=\frac{q_j\,p_0(m\mid j)}
@@ -557,13 +499,13 @@ Map genes to protein/target identifiers using versioned resources, preserving am
 
 Methods return evidence with provenance, or an explicit unavailable/disabled/not-applicable status. A missing data source is not replaced with toy evidence in production.
 
-For pathway target sets T_d and hypothesis-associated pathway genes P_j, a declared overlap score is:
+For pathway target sets $T_d$ and hypothesis-associated pathway genes $P_j$, a declared overlap score is:
 
 ```math
 J_{dj}=\frac{|T_d\cap P_j|}{|T_d\cup P_j|}.
 ```
 
-A signed-propagation contract may use the source-to-target adjacency W:
+A signed-propagation contract may use the source-to-target adjacency $W$:
 
 ```math
 x_{t+1}=\tanh(\alpha W^{\mathsf T}x_t+x_0).
@@ -585,7 +527,7 @@ Direction compatibility, safety and feasibility remain separate gates. A large a
 
 ### D6–D7: scenario sensitivity and research reporting
 
-Perturb declared scenario and evidence-family weights, recompute scores, and rank all drugs within each draw. For k selected in configuration:
+Perturb declared scenario and evidence-family weights, recompute scores, and rank all drugs within each draw. For $k$ selected in configuration:
 
 ```math
 \widehat\pi_d^{(k)}=\frac1B\sum_{b=1}^{B}
@@ -598,7 +540,7 @@ Report rank ranges, coverage, gating status and assumptions that drive the ranki
 
 Prepare versioned ontology, gene/protein mappings, interaction networks, pathway sets, drug-action mappings and safety resources where licensed and configured. Record source, version/date, license, transformations and checksums.
 
-Validate identifier joins, species, edge direction/sign, duplicate/conflicting records and resource readiness. Optional methods stay disabled if their required resource or validation sentinel is absent. A resource checksum establishes identity, not scientific appropriateness or permission to redistribute.
+Validate identifier joins, species, edge direction/sign, duplicate/conflicting records and resource readiness. Optional methods stay disabled if their required resource or validation sentinel is absent. A checksum establishes identity, not scientific appropriateness or permission to redistribute.
 
 ## F — Reporting, provenance and release boundaries
 
@@ -611,7 +553,7 @@ Keep these quantities separately labeled:
 | Coverage-aware integrated score | Evidence summary under a declared scaling/weighting rule |
 | Prior-weighted normalized score | Conditional on the declared score/likelihood map and prior rule |
 | A11 top-m frequency | Robustness under the specified ranking perturbations |
-| Stan p_new | Within-case probability over the supplied candidate set |
+| Stan `p_new` | Within-case probability over the supplied candidate set |
 | Track 2 scenario weight | Declared hypothesis/mechanism weighting |
 | Drug top-k frequency | Ranking sensitivity, not efficacy or safety |
 
@@ -628,7 +570,3 @@ I developed this project as part of the Hackathon, using the provided data to in
 ## License and submission reuse
 
 My Hackathon submission is subject to CC BY 4.0, as required by the organizers. The organizers may rerun the submission and share it with the research community, with attribution to me. Third-party software and resources retain their own licenses. See [LICENSE](LICENSE) for the license notice and official terms.
-
-## Intended use
-
-I built this for computational research and human review, not clinical diagnosis or treatment selection. Candidate ranks, allele-fraction models, and drug-repurposing hypotheses do not by themselves establish diagnosis, pathogenicity, mosaicism, causality, safety, or treatment efficacy.
