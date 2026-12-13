@@ -49,7 +49,6 @@ To run the pipeline, see the [step-by-step run instructions](https://github.com/
 | External training and retained-fit records | [external-training branch](https://github.com/LukefromWA/rare-disease-evidence-pipeline/tree/external-training) |
 | Standalone ranking-sensitivity analysis | [A11 execution guide](https://github.com/LukefromWA/rare-disease-evidence-pipeline/blob/workflow/docs/A11_REPRODUCIBILITY.md) |
 | Software versions and citations | [Software record](docs/SOFTWARE.md) |
-| Original source-import checks and reproduction boundary | [Master workflow checkpoint](https://github.com/LukefromWA/rare-disease-evidence-pipeline/blob/workflow/docs/MASTER_WORKFLOW_CHECKPOINT.md) |
 ## Execution status
 
 The configured Linux/WSL `full_extended` workflow completed a forced
